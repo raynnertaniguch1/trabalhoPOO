@@ -82,29 +82,31 @@ Esses fatores trazem **dinamismo** e **variabilidade** à simulação.
 
 ---
 
-## ⚙️ Estrutura do Projetosrc/
+## ⚙️ Estrutura do Projeto
+
+```text
+src/
 │
 ├── modelo/
-│ ├── Ator.java
-│ ├── Raposa.java
-│ ├── Coelho.java
-│ ├── Lobo.java
-│ ├── Planta.java
+│   ├── Ator.java
+│   ├── Raposa.java
+│   ├── Coelho.java
+│   ├── Lobo.java
+│   ├── Planta.java
 │
 ├── ambiente/
-│ ├── Campo.java
-│ ├── Localizacao.java
-│ ├── Mapa.java
+│   ├── Campo.java
+│   ├── Localizacao.java
+│   ├── Mapa.java
 │
 ├── simulador/
-│ ├── Simulador.java
-│ ├── SimuladorGUI.java
+│   ├── Simulador.java
+│   ├── SimuladorGUI.java
 │
 ├── dados/
-│ └── mapa.txt
+│   └── mapa.txt
 │
 └── Main.java
-
 
 ---
 
