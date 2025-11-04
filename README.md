@@ -1,160 +1,172 @@
-🦊🐇 Simulador de Ecossistema — Expansão de Raposas e Coelhos
-📘 Descrição do Projeto
+<div align="center">
 
-Este projeto é uma expansão do simulador de Raposas e Coelhos apresentado no livro Programação Orientada a Objetos com Java, de Barnes e Kolling.
-O objetivo é refatorar e aprimorar o código original, aplicando conceitos fundamentais da Programação Orientada a Objetos (POO), como herança, abstração, polimorfismo e composição.
-Além da refatoração, o trabalho adiciona novos elementos ecológicos, condições ambientais e uma interface gráfica aprimorada para tornar a simulação mais realista e interativa.
+# 🦊🐇 Simulador de Ecossistema  
+### Expansão do modelo **Raposas & Coelhos** (Barnes & Kolling)
 
-🧩 Funcionalidades Principais
-🔹 Estrutura de Classes
+[![Status](https://img.shields.io/badge/status-em%20desenvolvimento-blue)](#)
+[![Java](https://img.shields.io/badge/Java-17%2B-orange)](#)
+[![License](https://img.shields.io/badge/license-MIT-green)](#)
+[![Build](https://img.shields.io/badge/build-Gradle%2FMaven-lightgrey)](#)
 
-Classe Abstrata Ator
-Responsável por reunir os comportamentos comuns e servir como base para classes especializadas.
-Essa abordagem reduz duplicações e melhora a organização do código.
+</div>
 
-Subclasses Específicas
+> Projeto acadêmico que **refatora** o simulador clássico de *Raposas e Coelhos* e o **expande** com novos atores (Lobo, Planta), **obstáculos**, **estações do ano**, **clima** e **interface gráfica aprimorada**.  
+> Foco em **POO**: herança, polimorfismo, abstração, composição e coesão.
 
-Raposa → predador intermediário
+---
 
-Coelho → presa e herbívoro
+## 🧭 Sumário
+- [📘 Descrição](#-descrição)
+- [🧩 Funcionalidades Principais](#-funcionalidades-principais)
+- [⚙️ Estrutura do Projeto](#️-estrutura-do-projeto)
+- [🚀 Como Executar](#-como-executar)
+- [🗺️ Mapa (mapa.txt)](#️-mapa-mapatxt)
+- [🎓 Conceitos de POO Aplicados](#-conceitos-de-poo-aplicados)
+- [🛣️ Roadmap](#️-roadmap)
+- [👥 Autores](#-autores)
+- [🧠 Referência](#-referência)
+- [📸 Prévia Visual (opcional)](#-prévia-visual-opcional)
 
-Lobo → novo predador, mais forte que a raposa
+---
 
-Planta (Grama) → cresce em locais específicos e serve de alimento para os coelhos
+## 📘 Descrição
+Este projeto é uma **expansão** do simulador de *Raposas e Coelhos* do livro *Programação Orientada a Objetos com Java* de **Barnes e Kolling**.  
+A primeira etapa consiste em **refatorar** o código original, criando uma classe abstrata `Ator` que generaliza comportamentos e elimina duplicações.  
+A segunda etapa adiciona **novos atores**, **condições ambientais** e uma **interface visual aprimorada** para aumentar o realismo da simulação.
 
-🌿 Ecossistema e Interações
+---
 
-Lobo: caça raposas e coelhos.
+## 🧩 Funcionalidades Principais
 
-Raposa: caça coelhos.
+### 🔹 Estrutura & Atores
+| Componente | Descrição |
+|-------------|------------|
+| `Ator (abstrata)` | Base comum com comportamentos genéricos. |
+| `Coelho` | Presa herbívora; alimenta-se de plantas. |
+| `Raposa` | Predador de coelhos. |
+| `Lobo` | Predador mais forte; caça raposas e coelhos. |
+| `Planta (Grama)` | Fonte de alimento; cresce em áreas específicas. |
 
-Coelho: alimenta-se de plantas.
+---
 
-Planta: cresce conforme as condições climáticas.
+### 🗺️ Ambiente & Obstáculos
+- O campo da simulação é definido por um arquivo externo `mapa.txt`.  
+- Cada célula é representada por:
+  - `X` → obstáculo (floresta, montanha, etc.)  
+  - `.` → espaço livre  
 
-Essa cadeia alimentar cria interdependência entre as espécies, simulando de forma mais natural o equilíbrio ecológico.
+Esses obstáculos bloqueiam movimento e tornam o ambiente mais realista.
 
-🗺️ Obstáculos e Mapa Externo
+---
 
-O campo de simulação é carregado a partir de um arquivo externo mapa.txt.
-Cada célula do mapa é representada por símbolos:
+### 🌦️ Condições Ambientais
+- **Estações do ano**:
+  - 🌸 **Primavera:** aumento da reprodução de coelhos  
+  - ❄️ **Inverno:** escassez de alimento e aumento da mortalidade
+- **Fenômenos climáticos:**
+  - 🌧️ **Chuva:** acelera crescimento das plantas  
+  - ☀️ **Seca:** reduz a disponibilidade de alimento  
 
-X → obstáculo (ex: floresta ou montanha)
+Esses fatores trazem **dinamismo** e **variabilidade** à simulação.
 
-. → espaço livre
+---
 
-Esses obstáculos afetam o movimento dos atores, tornando o ambiente mais desafiador e realista.
+### 🖥️ Interface Gráfica
+- Botões: **Iniciar**, **Pausar**, **Resetar**  
+- Informações exibidas:
+  - População por espécie  
+  - Rodada atual  
+- Cores distintas para cada tipo de ator e obstáculo  
 
-🌦️ Condições Ambientais
+> A interface foi redesenhada para facilitar a visualização e controle da simulação.
 
-As estações do ano e os fenômenos climáticos influenciam diretamente o comportamento das espécies:
+---
 
-Primavera: maior reprodução dos coelhos
-
-Inverno: menor disponibilidade de alimento e maior mortalidade
-
-Chuvas/Secas: alteram a taxa de crescimento das plantas
-
-Esses fatores criam variabilidade dinâmica e ampliam o desafio da simulação.
-
-🖥️ Interface Gráfica
-
-A interface foi aprimorada com:
-
-Botões Iniciar, Pausar e Resetar
-
-Exibição de informações:
-
-População atual de cada espécie
-
-Rodada atual da simulação
-
-Cores distintas para cada tipo de ator e obstáculo
-Esses elementos tornam a simulação mais intuitiva, visual e agradável de acompanhar.
-
-⚙️ Estrutura do Projeto
-src/
+## ⚙️ Estrutura do Projetosrc/
 │
 ├── modelo/
-│   ├── Ator.java
-│   ├── Raposa.java
-│   ├── Coelho.java
-│   ├── Lobo.java
-│   ├── Planta.java
+│ ├── Ator.java
+│ ├── Raposa.java
+│ ├── Coelho.java
+│ ├── Lobo.java
+│ ├── Planta.java
 │
 ├── ambiente/
-│   ├── Campo.java
-│   ├── Localizacao.java
-│   ├── Mapa.java
+│ ├── Campo.java
+│ ├── Localizacao.java
+│ ├── Mapa.java
 │
 ├── simulador/
-│   ├── Simulador.java
-│   ├── SimuladorGUI.java
+│ ├── Simulador.java
+│ ├── SimuladorGUI.java
 │
 ├── dados/
-│   └── mapa.txt
+│ └── mapa.txt
 │
 └── Main.java
 
-🚀 Como Executar
-🔧 Pré-requisitos
 
-Java 17 ou superior
+---
 
-IDE recomendada: VS Code, IntelliJ IDEA ou BlueJ
+## 🚀 Como Executar
 
-▶️ Execução
+### 🔧 Pré-requisitos
+- **Java 17** ou superior  
+- IDE recomendada: **VS Code**, **IntelliJ IDEA** ou **BlueJ**
 
-Clone o repositório:
-
+### ▶️ Passos
+```bash
+# 1. Clone o repositório
 git clone https://github.com/seu-usuario/simulador-ecossistema.git
+cd simulador-ecossistema
 
+# 2. Abra o projeto na IDE
 
-Abra o projeto em sua IDE preferida.
-
-Execute a classe Main.java.
-
-Use os botões na interface para controlar a simulação.
-
-📂 Arquivo de Mapa (Exemplo)
-
-Exemplo do conteúdo de mapa.txt:
-
+# 3. Execute
+# Rode a classe principal:
+# src/Main.java
 ..................
 ...XX.............
 ..XXX.............
 ..................
 .....XX...........
 ..................
+🎓 Conceitos de POO Aplicados
 
-🎓 Conceitos Aplicados
+✅ Herança e Polimorfismo
 
-Herança e Polimorfismo
+✅ Classes Abstratas e Interfaces
 
-Classes Abstratas e Interfaces
+✅ Composição e Coesão
 
-Composição e Coesão
+✅ Leitura de Arquivos Externos
 
-Leitura de Arquivos Externos
+✅ Simulação Baseada em Agentes
 
-Manipulação de Interface Gráfica
+✅ Separação de Responsabilidades
 
-Simulação Baseada em Agentes
+🛣️ Roadmap
+
+ Classe abstrata Ator
+
+ Inclusão de Lobo e Planta
+
+ Sistema de mapa e obstáculos
+
+ Interface com botões e status
+
+ Parâmetros configuráveis via arquivo
+
+ Gráficos de população
+
+ Testes automatizados
 
 👥 Autores
 
 Raynner Gabriel Taniguchi Silva
 
-[Outros integrantes do grupo, se houver]
+(Adicione aqui os demais integrantes do grupo, se houver)
 
 🧠 Referência
 
 Barnes, D. J., & Kolling, M. (2012). Programação Orientada a Objetos com Java. Pearson.
-
-📸 Prévia Visual (opcional)
-
-(Adicione imagens ou GIFs aqui após rodar o simulador)
-
-Exemplo:
-
-![Tela do simulador](docs/simulador.png)
